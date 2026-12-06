@@ -1,23 +1,21 @@
-import reactImage from '../assets/react-core-concepts.png';
-
-const descriptons = ["Core", "Fundamental",  "Crucial"];
-
-function getRandomInt(max) {
-  return Math.floor(Math.random() * max);
-}
 
 function Header() {
-  console.log("Executing Header");
-  let decsription = descriptons[getRandomInt(3)];
   return  (
-    <header>
-      <img src={reactImage} alt="Atom"></img>
+    <header className="hero">
+      <div className="eyebrow"><span className="status-dot" /> THE PRECISION GAME</div>
       <h1>
-        React Essentials
+        Beat the clock.
       </h1>
-      <p>
-        {decsription} React concepts you will need for almost any app you are going to build!
-      </p>
+       <p className="hero-copy">
+          Start a challenge, feel the seconds pass, and stop as close to the target as you can.
+        </p>
+         <div className="how-to-play">
+          <span className="step-number">01</span>
+          <span>Choose your challenge</span>
+          <span className="step-divider" />
+          <span className="step-number">02</span>
+          <span>Stop the clock on time</span>
+        </div>
     </header>
   );
 }

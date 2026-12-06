@@ -1,32 +1,36 @@
+import { useState } from "react";
 import Header from "./components/Header";
-import CoreConcept from "./components/CoreConcept";
-import CORE_CONCEPTS from "./data";
+import Player from "./components/Player";
+import Challenge from "./components/Challenge";
+
+const CHALLENGES = [
+  { title: 'Easy', targetTime: 1, icon: '✦', description: 'A quick warm-up' },
+  { title: 'Medium', targetTime: 5, icon: '◈', description: 'Find your rhythm' },
+  { title: 'Hard', targetTime: 10, icon: '⌁', description: 'Trust your instinct' },
+  { title: 'Insane', targetTime: 20, icon: '✧', description: 'Master of timing' },
+];
 
 function App() {
-  console.log("Executing App");
-  return (<div>  
-    {/* usage */}
-    <main>
-    <Header></Header>
-    <section id="core-concepts">
-      <ul>
-        {/* <CoreConcept 
-          title={CORE_CONCEPTS[0].title}
-          desc={CORE_CONCEPTS[0].desc} 
-          img={CORE_CONCEPTS[0].img}>
-        </CoreConcept>
-        <CoreConcept {...CORE_CONCEPTS[1]}></CoreConcept>
-        <CoreConcept {...CORE_CONCEPTS[2]}></CoreConcept>
-        <CoreConcept {...CORE_CONCEPTS[3]}></CoreConcept> */}
+  const [playerName, setPlayerName] = useState('');
 
-        {CORE_CONCEPTS.map((concept, index) => <CoreConcept {...concept} key={index}></CoreConcept>)}
+  function onSubmitPlayerName(playerName) 
+  {
+      setPlayerName(playerName);
+  }
+  
+  return (<main className="game-shell">  
+    <Header/>    
+    <Player playerName={playerName} onSubmitName={onSubmitPlayerName}/>
+    {playerName && <div className="challenge-grid">
+      {CHALLENGES.map((challenge, index) => 
+        <Challenge 
+          key={index}
+          {...challenge} 
+        >
 
-      </ul>
-    </section>
-    </main>
-    
-
-  </div>);
+        </Challenge>)}
+    </div>}
+  </main>);
 }
 
 export default App;
