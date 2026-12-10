@@ -1,83 +1,138 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useReducer, act } from 'react'
 import {
   createTask,
   deleteTask,
   getTasks,
-  setTaskCompleted,
+  toggleTaskCompleted,
   updateTask,
 } from './taskApi'
 import Header from './components/Header'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
 
+const initialState = {
+  tasks: [],
+  isLoading: true,
+  error: '',
+};
+
+
+function appReducer(state, action) {
+  switch (action.type) {
+      case 'tasks/loaded':
+        return {
+          ...state,
+          tasks: action.tasks,
+          isLoading: false,
+          error: '',
+        }
+      case 'tasks/loadFailed':
+        return {
+          ...state,
+          isLoading: false,
+          error: action.error,
+        }
+      case 'tasks/created':
+        return {
+          ...state,
+          tasks: [...state.tasks, action.task],
+          error: '',
+        }
+      case 'tasks/updated':
+        return {
+          ...state,
+          tasks: state.tasks.map((task) => task.id === action.task.id ? action.task : task),
+          error: '',
+        }
+      case 'tasks/deleted':
+        return {
+          ...state,
+          tasks: state.tasks.filter(task => task.id !== action.id),
+          error: '',
+        }
+      case 'tasks/error/cleared':
+        return {
+          ...state,
+          error: '',
+        }
+      case 'tasks/error/occured':
+        return {
+          ...state,
+          error: action.error
+        }
+      default: 
+        throw new Error(`Unknown action type ${action.type}`);
+
+  }
+}
+
+
+
 function App() {
-  const [tasks, setTasks] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
+
+  const [state, dispatch] = useReducer(appReducer, initialState);
 
   useEffect(() => {
-    let isActive = true
+    let isActive = true;
 
     async function loadTasks() {
       try {
-        const loadedTasks = await getTasks()
+        const loadedTasks = await getTasks();
         if (isActive) {
-          setTasks(loadedTasks)
+          dispatch({type: 'tasks/loaded', tasks: loadedTasks});
         }
       } catch (requestError) {
         if (isActive) {
-          setError(requestError.message || 'Unable to load tasks.')
+          dispatch({type: 'tasks/loadFailed', error: requestError.message || 'Unable to load tasks.'});
         }
-      } finally {
-        if (isActive) {
-          setIsLoading(false)
-        }
-      }
+      } 
     }
 
-    loadTasks()
+    loadTasks();
     return () => {
       isActive = false
     }
-  }, [])
+  }, []);
 
   async function handleCreateTask(task) {
-    const savedTask = await createTask(task)
-    setTasks((currentTasks) => [...currentTasks, savedTask])
-    setError('')
-    return savedTask
+    try {
+      const savedTask = await createTask(task);
+      dispatch({type: 'tasks/created', task: savedTask})
+      return savedTask;
+    }
+    catch(requestError) {
+      dispatch({type: 'tasks/error/occured', error: requestError.message || 'Unable to create new task.'});
+    }
+    
   }
 
   async function handleUpdateTask(id, task) {
-    const savedTask = await updateTask(id, task)
-    setTasks((currentTasks) =>
-      currentTasks.map((currentTask) =>
-        currentTask.id === id ? savedTask : currentTask,
-      ),
-    )
-    setError('')
-    return savedTask
+    try {
+      const savedTask = await updateTask(id, task);
+      dispatch({ type: 'tasks/updated', task: savedTask });
+      return savedTask;
+    }
+    catch (requestError) {
+      dispatch({ type: 'tasks/error/occured', error: requestError.message || 'Unable to update the task.' });
+    }
+
   }
 
   async function handleToggleComplete(id, completed) {
     try {
-      const updatedTask = await setTaskCompleted(id, completed)
-      setTasks((currentTasks) =>
-        currentTasks.map((task) => (task.id === id ? updatedTask : task)),
-      )
-      setError('')
+      const updatedTask = await toggleTaskCompleted(id, completed);
+      dispatch({ type: 'tasks/updated', task: updatedTask });
     } catch (requestError) {
-      setError(requestError.message || 'Unable to update task status.')
+      dispatch({ type: 'tasks/error/occured', error: requestError.message || 'Unable to update task status.' });
     }
   }
 
   async function handleDeleteTask(id) {
     try {
-      await deleteTask(id)
-      setTasks((currentTasks) => currentTasks.filter((task) => task.id !== id))
-      setError('')
+      await deleteTask(id);
+      dispatch({ type: 'tasks/deleted', id: id });
     } catch (requestError) {
-      setError(requestError.message || 'Unable to delete task.')
+      dispatch({ type: 'tasks/error/occured', error: requestError.message || 'Unable to delete task.' });
     }
   }
 
@@ -85,14 +140,14 @@ function App() {
     <main>
       <Header />
       <section id="core-concepts">
-        {error && <p role="alert">{error}</p>}
-        {isLoading ? (
+        {state.error && <p role="alert">{state.error}</p>}
+        {state.isLoading ? (
           <p>Loading tasks…</p>
         ) : (
           <>
             <TaskForm onCreateTask={handleCreateTask} />
             <TaskList
-              tasks={tasks}
+              tasks={state.tasks}
               onUpdateTask={handleUpdateTask}
               onToggleComplete={handleToggleComplete}
               onDeleteTask={handleDeleteTask}

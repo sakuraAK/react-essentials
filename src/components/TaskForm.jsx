@@ -6,7 +6,6 @@ function getInitialValues({ title = '', description = '', dueDate = '', priority
     description,
     dueDate: dueDate.slice(0, 10),
     priority,
-    completed: false,
   }
 }
 
@@ -23,16 +22,12 @@ function TaskForm({
   const [values, setValues] = useState(() =>
     getInitialValues({ title, description, dueDate, priority }),
   )
-  const [error, setError] = useState('')
-  const [isSaving, setIsSaving] = useState(false)
-
-  useEffect(() => {
-    setValues(getInitialValues({ title, description, dueDate, priority }))
-  }, [title, description, dueDate, priority])
+  const [error, setError] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
   function handleChange(event) {
-    const { name, value } = event.target
-    setValues((currentValues) => ({ ...currentValues, [name]: value }))
+    const { name, value } = event.target;
+    setValues((currentValues) => ({ ...currentValues, [name]: value }));
   }
 
   async function handleSubmit(event) {

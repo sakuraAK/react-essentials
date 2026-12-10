@@ -46,22 +46,7 @@ function readTasks() {
   if (!Array.isArray(storedTasks)) {
     throw new Error('data.json must contain a JSON array.')
   }
-
-  let hasLegacyTasks = false
-  const tasks = storedTasks.map((task) => {
-    if (typeof task.completed === 'boolean') {
-      return task
-    }
-
-    hasLegacyTasks = true
-    return { ...task, completed: false }
-  })
-
-  if (hasLegacyTasks) {
-    writeTasks(tasks)
-  }
-
-  return tasks
+  return storedTasks;
 }
 
 function writeTasks(tasks) {
@@ -102,48 +87,48 @@ function getTaskFields(body) {
 }
 
 app.get('/api/tasks', (req, res) => {
-  res.json(readTasks())
+  res.json(readTasks());
 })
 
 app.get('/api/tasks/:id', (req, res) => {
   const task = readTasks().find((item) => item.id === req.params.id)
   if (!task) {
-    res.status(404).json({ error: 'Task not found.' })
-    return
+    res.status(404).json({ error: 'Task not found.' });
+    return;
   }
-  res.json(task)
+  res.json(task);
 })
 
 app.post('/api/tasks', (req, res) => {
-  const result = getTaskFields(req.body)
+  const result = getTaskFields(req.body);
   if (result.error) {
-    res.status(400).json({ error: result.error })
-    return
+    res.status(400).json({ error: result.error });
+    return;
   }
 
-  const tasks = readTasks()
+  const tasks = readTasks();
   const task = {
     id: randomUUID(),
     ...result.task,
     completed: result.task.completed ?? false,
   }
-  tasks.push(task)
-  writeTasks(tasks)
-  res.status(201).json(task)
+  tasks.push(task);
+  writeTasks(tasks);
+  res.status(201).json(task);
 })
 
 app.put('/api/tasks/:id', (req, res) => {
-  const result = getTaskFields(req.body)
+  const result = getTaskFields(req.body);
   if (result.error) {
-    res.status(400).json({ error: result.error })
-    return
+    res.status(400).json({ error: result.error });
+    return;
   }
 
-  const tasks = readTasks()
-  const taskIndex = tasks.findIndex((item) => item.id === req.params.id)
+  const tasks = readTasks();
+  const taskIndex = tasks.findIndex((item) => item.id === req.params.id);
   if (taskIndex === -1) {
-    res.status(404).json({ error: 'Task not found.' })
-    return
+    res.status(404).json({ error: 'Task not found.' });
+    return;
   }
 
   tasks[taskIndex] = {
@@ -152,43 +137,43 @@ app.put('/api/tasks/:id', (req, res) => {
     completed:
       result.task.completed ?? tasks[taskIndex].completed ?? false,
   }
-  writeTasks(tasks)
-  res.json(tasks[taskIndex])
+  writeTasks(tasks);
+  res.json(tasks[taskIndex]);
 })
 
 app.patch('/api/tasks/:id', (req, res) => {
   if (typeof req.body?.completed !== 'boolean') {
-    res.status(400).json({ error: 'completed must be a boolean.' })
-    return
+    res.status(400).json({ error: 'completed must be a boolean.' });
+    return;
   }
 
-  const tasks = readTasks()
-  const taskIndex = tasks.findIndex((item) => item.id === req.params.id)
+  const tasks = readTasks();
+  const taskIndex = tasks.findIndex((item) => item.id === req.params.id);
   if (taskIndex === -1) {
-    res.status(404).json({ error: 'Task not found.' })
-    return
+    res.status(404).json({ error: 'Task not found.' });
+    return;
   }
 
   tasks[taskIndex] = { ...tasks[taskIndex], completed: req.body.completed }
-  writeTasks(tasks)
-  res.json(tasks[taskIndex])
+  writeTasks(tasks);
+  res.json(tasks[taskIndex]);
 })
 
 app.delete('/api/tasks/:id', (req, res) => {
-  const tasks = readTasks()
-  const taskIndex = tasks.findIndex((item) => item.id === req.params.id)
+  const tasks = readTasks();
+  const taskIndex = tasks.findIndex((item) => item.id === req.params.id);
   if (taskIndex === -1) {
-    res.status(404).json({ error: 'Task not found.' })
-    return
+    res.status(404).json({ error: 'Task not found.' });
+    return;
   }
 
-  tasks.splice(taskIndex, 1)
-  writeTasks(tasks)
-  res.status(204).end()
+  tasks.splice(taskIndex, 1);
+  writeTasks(tasks);
+  res.status(204).end();
 })
 
 app.use('/api', (req, res) => {
-  res.status(404).json({ error: 'API route not found.' })
+  res.status(404).json({ error: 'API route not found.' });
 })
 
 app.use((error, req, res, next) => {
@@ -207,5 +192,5 @@ app.use((error, req, res, next) => {
 })
 
 app.listen(port, '127.0.0.1', () => {
-  console.log(`Task API listening at http://localhost:${port}`)
+  console.log(`Task API listening at http://localhost:${port}`);
 })

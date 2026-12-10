@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "id": "b1d7304b-7135-4efa-b408-72385ce2773d",
+    "title": "New Task 12345",
+    "description": "Details...",
+    "dueDate": "2026-12-11",
+    "priority": "High",
+    "completed": false
+  },
+  {
+    "id": "b2c12404-767b-4f24-ba2a-148d5bfb2a30",
+    "title": "Another task",
+    "description": "some details ...",
+    "dueDate": "2026-12-18",
+    "priority": "High",
+    "completed": false
+  },
+  {
+    "id": "4d94d3f1-c8f6-4354-aa4d-0f7b23e82acc",
+    "title": "Final task",
+    "description": "bye bye ...",
+    "dueDate": "2026-12-18",
+    "priority": "High",
+    "completed": false
+  },
+  {
+    "id": "53859283-d7f7-48c1-85d6-e62377457972",
+    "title": "One last",
+    "description": "oooooh",
+    "dueDate": "2026-12-18",
+    "priority": "Medium",
+    "completed": false
+  }
+]
