@@ -86,6 +86,27 @@ function getTaskFields(body) {
   }
 }
 
+app.get('/api/quote-of-the-day', async (req, res) => {
+  try {
+    const response = await fetch('https://dummyjson.com/quotes/random')
+    if (!response.ok) {
+      res.status(502).json({ error: 'Unable to load quote of the day.' })
+      return
+    }
+
+    const quote = await response.json()
+    if (!quote.quote) {
+      res.status(502).json({ error: 'Unable to load quote of the day.' })
+      return
+    }
+
+    res.json({ text: quote.quote, author: quote.author || '' })
+  } catch (error) {
+    console.error(error)
+    res.status(502).json({ error: 'Unable to load quote of the day.' })
+  }
+})
+
 app.get('/api/tasks', (req, res) => {
   res.json(readTasks());
 })

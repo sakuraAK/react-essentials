@@ -37,16 +37,24 @@ function TaskList({
       {tasks.map((task) => {
         const isEditing = editingTaskId === task.id
         const isCompleted = Boolean(task.completed)
+        const priority = task.priority?.toLowerCase() || 'none'
 
         return (
           <li
-            className={`task-row${isCompleted ? ' is-completed' : ''}`}
+            className={`task-row task-row--${priority}${isCompleted ? ' is-completed' : ''}`}
             key={task.id}
           >
             <time className="task-due" dateTime={task.dueDate}>
               {formatDueDate(task.dueDate)}
             </time>
-            <span className="task-title">{task.title}</span>
+            <div className="task-content">
+              <span className="task-title">{task.title}</span>
+              {task.priority && (
+                <span className={`task-priority task-priority--${priority}`}>
+                  {task.priority}
+                </span>
+              )}
+            </div>
 
             <div className="task-actions">
               <button

@@ -6,6 +6,7 @@ import {
   toggleTaskCompleted,
   updateTask,
 } from './taskApi'
+import { loadQuoteOfTheDay } from './externalDataApi'
 import Header from './components/Header'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
@@ -14,6 +15,7 @@ const initialState = {
   tasks: [],
   isLoading: true,
   error: '',
+  quoteOfTheDay: null,
 };
 
 
@@ -60,6 +62,18 @@ function appReducer(state, action) {
           ...state,
           error: action.error
         }
+      case 'quote/loaded':
+        return {
+          ...state,
+          quoteOfTheDay: action.quote,
+          error: ''
+        }
+      case 'quote/loadFailed':
+        return {
+          ...state,
+          quoteOfTheDay: null,
+          error: action.error,
+        }
       default: 
         throw new Error(`Unknown action type ${action.type}`);
 
@@ -88,7 +102,28 @@ function App() {
       } 
     }
 
+    async function loadQuote() {
+      try {
+        const result = await loadQuoteOfTheDay()
+        if (isActive) {
+          if (result.error) {
+            dispatch({ type: 'quote/loadFailed', error: result.error })
+          } else {
+            dispatch({ type: 'quote/loaded', quote: result })
+          }
+        }
+      } catch (requestError) {
+        if (isActive) {
+          dispatch({
+            type: 'quote/loadFailed',
+            error: requestError.message || 'Unable to load quote.',
+          })
+        }
+      }
+    }
+
     loadTasks();
+    loadQuote();
     return () => {
       isActive = false
     }
@@ -138,7 +173,7 @@ function App() {
 
   return (
     <main>
-      <Header />
+      <Header quoteOfTheDay={state.quoteOfTheDay} />
       <section id="core-concepts">
         {state.error && <p role="alert">{state.error}</p>}
         {state.isLoading ? (

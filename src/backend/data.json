@@ -30,5 +30,53 @@
     "dueDate": "2026-12-18",
     "priority": "Medium",
     "completed": false
+  },
+  {
+    "id": "1a2e6db7-6f8c-4d32-9ca1-31f0be72a410",
+    "title": "Prepare presentation",
+    "description": "Create slides and review the agenda.",
+    "dueDate": "2026-12-20",
+    "priority": "High",
+    "completed": false
+  },
+  {
+    "id": "7c35bd91-42a8-4de7-a8c6-9fd25a63e174",
+    "title": "Book dentist appointment",
+    "description": "Call the clinic and find a suitable time.",
+    "dueDate": "2026-12-22",
+    "priority": "Medium",
+    "completed": false
+  },
+  {
+    "id": "0d9cb48e-2e7a-4f36-b1a7-64c22a5e8173",
+    "title": "Organize desk",
+    "description": "Sort loose paperwork and return supplies.",
+    "dueDate": "2026-12-23",
+    "priority": "Low",
+    "completed": true
+  },
+  {
+    "id": "adf4b713-3f29-45b8-b60e-ec72fa15c0de",
+    "title": "Review project notes",
+    "description": "Update action items from the latest meeting.",
+    "dueDate": "2026-12-24",
+    "priority": "Medium",
+    "completed": false
+  },
+  {
+    "id": "d63e91ac-1a78-48ef-a502-5578c0f64bd1",
+    "title": "Renew library books",
+    "description": "Renew or return the books that are due.",
+    "dueDate": "2026-12-27",
+    "priority": "Low",
+    "completed": false
+  },
+  {
+    "id": "e528d40c-5f18-4df3-8a6d-293c7b61f002",
+    "title": "Submit weekly report",
+    "description": "Summarize progress and highlight blockers.",
+    "dueDate": "2026-12-28",
+    "priority": "High",
+    "completed": false
   }
 ]

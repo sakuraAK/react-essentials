@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 function getInitialValues({ title = '', description = '', dueDate = '', priority = '' }) {
   return {
@@ -88,13 +88,17 @@ function TaskForm({
 
       <label>
         Priority
-        <input
+        <select
           name="priority"
-          type="text"
           value={values.priority}
           onChange={handleChange}
           required
-        />
+        >
+          <option value="" disabled>Select priority</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
       </label>
 
       {error && <p role="alert">{error}</p>}

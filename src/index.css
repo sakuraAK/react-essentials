@@ -64,6 +64,32 @@ header p {
   font-size: 1.05rem;
 }
 
+.quote-of-the-day {
+  max-width: 38rem;
+  margin: 1rem auto 0;
+  padding: 0.65rem 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.quote-of-the-day p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.quote-of-the-day cite {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.quote-error {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 #core-concepts {
   display: grid;
   gap: 1rem;
@@ -105,7 +131,8 @@ header p {
 }
 
 .task-form input,
-.task-form textarea {
+.task-form textarea,
+.task-form select {
   width: 100%;
   padding: 0.7rem 0.8rem;
   border: 1px solid #d6cfdf;
@@ -122,7 +149,8 @@ header p {
 }
 
 .task-form input:focus,
-.task-form textarea:focus {
+.task-form textarea:focus,
+.task-form select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(117, 68, 165, 0.15);
 }
@@ -183,8 +211,25 @@ header p {
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
+  border-left-width: 0.35rem;
   border-radius: 0.7rem;
   background: var(--surface);
+}
+
+.task-row--high {
+  border-left-color: #c43d4d;
+}
+
+.task-row--medium {
+  border-left-color: #d48b32;
+}
+
+.task-row--low {
+  border-left-color: #4c8c62;
+}
+
+.task-row--none {
+  border-left-color: #aaa3b3;
 }
 
 .task-due {
@@ -193,9 +238,40 @@ header p {
   white-space: nowrap;
 }
 
+.task-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .task-title {
   overflow-wrap: anywhere;
   font-weight: 700;
+}
+
+.task-priority {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.task-priority--high {
+  background: #fdebec;
+  color: #a92d3d;
+}
+
+.task-priority--medium {
+  background: #fff2dc;
+  color: #9a621f;
+}
+
+.task-priority--low {
+  background: #eaf6ed;
+  color: #377049;
 }
 
 .task-row.is-completed .task-title {
@@ -279,7 +355,7 @@ header p {
     gap: 0.5rem;
   }
 
-  .task-title {
+  .task-content {
     grid-column: 1 / -1;
     grid-row: 2;
   }
