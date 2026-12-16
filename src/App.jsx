@@ -1,4 +1,5 @@
-import { useEffect, useState, useReducer } from 'react'
+import { useEffect, useReducer } from 'react'
+import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import {
   createTask,
   deleteTask,
@@ -86,7 +87,6 @@ function appReducer(state, action) {
 function App() {
 
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const [activeView, setActiveView] = useState('task-form')
 
   useEffect(() => {
     let isActive = true;
@@ -178,39 +178,18 @@ function App() {
       <Header quoteOfTheDay={state.quoteOfTheDay} />
       <div className="app-layout">
         <nav className="left-nav" aria-label="Task views">
-          <a
-            href="#task-form"
-            className={activeView === 'task-form' ? 'active' : ''}
-            aria-current={activeView === 'task-form' ? 'page' : undefined}
-            onClick={(event) => {
-              event.preventDefault()
-              setActiveView('task-form')
-            }}
-          >
+          <NavLink to="/home">
+            Home
+          </NavLink>
+          <NavLink to="/task-form">
             Task Form
-          </a>
-          <a
-            href="#task-list"
-            className={activeView === 'task-list' ? 'active' : ''}
-            aria-current={activeView === 'task-list' ? 'page' : undefined}
-            onClick={(event) => {
-              event.preventDefault()
-              setActiveView('task-list')
-            }}
-          >
+          </NavLink>
+          <NavLink to="/task-list">
             Task List
-          </a>
-          <a
-            href="#task-stats"
-            className={activeView === 'task-stats' ? 'active' : ''}
-            aria-current={activeView === 'task-stats' ? 'page' : undefined}
-            onClick={(event) => {
-              event.preventDefault()
-              setActiveView('task-stats')
-            }}
-          >
+          </NavLink>
+          <NavLink to="/task-stats">
             Task Stats
-          </a>
+          </NavLink>
         </nav>
 
         <section id="core-concepts">
@@ -218,22 +197,31 @@ function App() {
           {state.isLoading ? (
             <p>Loading tasks…</p>
           ) : (
-            <>
-              {activeView === 'task-form' && (
-                <TaskForm onCreateTask={handleCreateTask} />
-              )}
-              {activeView === 'task-list' && (
-                <TaskList
+            <Routes>
+              <Route
+                path="/home"
+                element={<TaskForm onCreateTask={handleCreateTask} />}
+              />
+              <Route
+                path="/task-form"
+                element={<TaskForm onCreateTask={handleCreateTask} />}
+              />
+              <Route
+                path="/task-list"
+                element={<TaskList
                   tasks={state.tasks}
                   onUpdateTask={handleUpdateTask}
                   onToggleComplete={handleToggleComplete}
                   onDeleteTask={handleDeleteTask}
-                />
-              )}
-              {activeView === 'task-stats' && (
-                <TaskStats tasks={state.tasks} />
-              )}
-            </>
+                />}
+              />
+              <Route
+                path="/task-stats"
+                element={<TaskStats tasks={state.tasks} />}
+              />
+              <Route path="/" element={<Navigate to="/home" replace />} />
+              <Route path="*" element={<Navigate to="/home" replace />} />
+            </Routes>
           )}
         </section>
       </div>
