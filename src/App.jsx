@@ -10,6 +10,7 @@ import { loadQuoteOfTheDay } from './externalDataApi'
 import Header from './components/Header'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
+import TaskStats from './components/TaskStats'
 
 const initialState = {
   tasks: [],
@@ -181,6 +182,7 @@ function App() {
         ) : (
           <>
             <TaskForm onCreateTask={handleCreateTask} />
+            <TaskStats tasks={state.tasks} />
             <TaskList
               tasks={state.tasks}
               onUpdateTask={handleUpdateTask}

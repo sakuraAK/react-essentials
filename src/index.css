@@ -196,6 +196,33 @@ header p {
   text-align: center;
 }
 
+.task-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.task-stat {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  text-align: center;
+}
+
+.task-stat strong {
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+
+.task-stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .task-list {
   display: grid;
   gap: 0.65rem;
