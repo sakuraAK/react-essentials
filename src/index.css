@@ -64,6 +64,37 @@ header p {
   font-size: 1.05rem;
 }
 
+.app-layout {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.left-nav {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.left-nav a {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #575163;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.left-nav a:hover,
+.left-nav a.active {
+  background: #eee6f5;
+  color: var(--accent);
+}
+
 .quote-of-the-day {
   max-width: 38rem;
   margin: 1rem auto 0;
@@ -369,6 +400,18 @@ header p {
 }
 
 @media (max-width: 36rem) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .left-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .left-nav a {
+    text-align: center;
+  }
+
   .task-form {
     grid-template-columns: 1fr;
   }

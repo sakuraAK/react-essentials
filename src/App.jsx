@@ -1,4 +1,4 @@
-import { useEffect, useState, useReducer, act } from 'react'
+import { useEffect, useState, useReducer } from 'react'
 import {
   createTask,
   deleteTask,
@@ -86,6 +86,7 @@ function appReducer(state, action) {
 function App() {
 
   const [state, dispatch] = useReducer(appReducer, initialState);
+  const [activeView, setActiveView] = useState('task-form')
 
   useEffect(() => {
     let isActive = true;
@@ -175,23 +176,67 @@ function App() {
   return (
     <main>
       <Header quoteOfTheDay={state.quoteOfTheDay} />
-      <section id="core-concepts">
-        {state.error && <p role="alert">{state.error}</p>}
-        {state.isLoading ? (
-          <p>Loading tasks…</p>
-        ) : (
-          <>
-            <TaskForm onCreateTask={handleCreateTask} />
-            <TaskStats tasks={state.tasks} />
-            <TaskList
-              tasks={state.tasks}
-              onUpdateTask={handleUpdateTask}
-              onToggleComplete={handleToggleComplete}
-              onDeleteTask={handleDeleteTask}
-            />
-          </>
-        )}
-      </section>
+      <div className="app-layout">
+        <nav className="left-nav" aria-label="Task views">
+          <a
+            href="#task-form"
+            className={activeView === 'task-form' ? 'active' : ''}
+            aria-current={activeView === 'task-form' ? 'page' : undefined}
+            onClick={(event) => {
+              event.preventDefault()
+              setActiveView('task-form')
+            }}
+          >
+            Task Form
+          </a>
+          <a
+            href="#task-list"
+            className={activeView === 'task-list' ? 'active' : ''}
+            aria-current={activeView === 'task-list' ? 'page' : undefined}
+            onClick={(event) => {
+              event.preventDefault()
+              setActiveView('task-list')
+            }}
+          >
+            Task List
+          </a>
+          <a
+            href="#task-stats"
+            className={activeView === 'task-stats' ? 'active' : ''}
+            aria-current={activeView === 'task-stats' ? 'page' : undefined}
+            onClick={(event) => {
+              event.preventDefault()
+              setActiveView('task-stats')
+            }}
+          >
+            Task Stats
+          </a>
+        </nav>
+
+        <section id="core-concepts">
+          {state.error && <p role="alert">{state.error}</p>}
+          {state.isLoading ? (
+            <p>Loading tasks…</p>
+          ) : (
+            <>
+              {activeView === 'task-form' && (
+                <TaskForm onCreateTask={handleCreateTask} />
+              )}
+              {activeView === 'task-list' && (
+                <TaskList
+                  tasks={state.tasks}
+                  onUpdateTask={handleUpdateTask}
+                  onToggleComplete={handleToggleComplete}
+                  onDeleteTask={handleDeleteTask}
+                />
+              )}
+              {activeView === 'task-stats' && (
+                <TaskStats tasks={state.tasks} />
+              )}
+            </>
+          )}
+        </section>
+      </div>
     </main>
   )
 }
